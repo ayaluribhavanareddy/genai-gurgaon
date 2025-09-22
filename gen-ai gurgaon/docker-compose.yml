@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: pgvector_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=users_db  
+    ports:
+      - "5432:5432"
+    networks:
+      - default
+    # If you want persistence, uncomment below:
+    # volumes:
+    #   - ./volumes/postgres:/var/lib/postgresql/data
+
+networks:
+  default:
+    driver: bridge
